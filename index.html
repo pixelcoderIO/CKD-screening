@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CKD Screening Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Chronic Kidney Disease Screening</h1>
+    <p>Enter 10 routine test results to estimate the chance of CKD.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>Patient details</h2>
+        <div class="examples">
+          <button type="button" class="ghost" id="ex-ckd">Example: CKD patient</button>
+          <button type="button" class="ghost" id="ex-healthy">Example: healthy person</button>
+        </div>
+      </div>
+
+      <form id="form">
+        <div class="grid">
+          <label>Hemoglobin (g/dL)<input type="number" name="hemo" step="any" min="3" max="18" required></label>
+          <label>Packed cell volume<input type="number" name="pcv" step="any" min="9" max="54" required></label>
+          <label>RBC count (millions/cmm)<input type="number" name="rc" step="any" min="2" max="8" required></label>
+          <label>Serum creatinine (mg/dL)<input type="number" name="sc" step="any" min="0.4" max="80" required></label>
+          <label>Sodium (mEq/L)<input type="number" name="sod" step="any" min="4" max="165" required></label>
+          <label>Potassium (mEq/L)<input type="number" name="pot" step="any" min="2" max="50" required></label>
+          <label>Specific gravity
+            <select name="sg" required>
+              <option value="">Select</option><option>1.005</option><option>1.010</option>
+              <option>1.015</option><option>1.020</option><option>1.025</option>
+            </select></label>
+          <label>Albumin in urine (0 to 5)
+            <select name="al" required>
+              <option value="">Select</option><option>0</option><option>1</option><option>2</option>
+              <option>3</option><option>4</option><option>5</option>
+            </select></label>
+          <label>Hypertension
+            <select name="htn" required><option value="">Select</option><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label>Diabetes mellitus
+            <select name="dm" required><option value="">Select</option><option value="0">No</option><option value="1">Yes</option></select></label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="go">Predict</button>
+          <button type="reset" class="ghost" id="reset">Clear</button>
+        </div>
+      </form>
+      <p id="error" class="error" hidden></p>
+    </section>
+
+    <section class="card" id="result" hidden>
+      <h2>Result</h2>
+      <div class="verdict">
+        <span id="chip" class="chip"></span>
+        <span id="prob" class="prob"></span>
+      </div>
+      <div class="meter"><div id="meter-fill"></div></div>
+      <p class="small">Estimated probability of CKD</p>
+
+      <div id="why" hidden>
+        <h3>Why this result?</h3>
+        <p class="small">Each bar shows how many percentage points a value moved the CKD probability.
+          <span class="up">Red</span> pushes towards CKD, <span class="down">blue</span> pushes towards not CKD.</p>
+        <div id="bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
